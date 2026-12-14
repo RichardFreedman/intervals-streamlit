@@ -278,7 +278,9 @@ else:
                 else:
                     mel_interval_counts = mel.groupby(['Composer', 'Title', 'Voice', 'Interval']).size().reset_index(name='Count')
                     # remove rests
-                    mel_interval_counts_no_rest = mel_interval_counts[mel_interval_counts['Interval'] != 'Rest']
+                    mel_interval_counts_no_rest = mel_interval_counts[mel_interval_counts['Interval'] != 'Rest'].copy()
+                    # numeric intervals arrive as strings; convert so -3 < -2 < 1 < 2 < 10
+                    mel_interval_counts_no_rest['Interval'] = mel_interval_counts_no_rest['Interval'].astype('int64')
                     # sorting
                     sorted_mel = mel_interval_counts_no_rest.sort_values(by='Interval', ascending=True)
 

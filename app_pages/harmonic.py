@@ -195,8 +195,11 @@ else:
                 else:
                     har_interval_counts = har.groupby(['Composer', 'Title', 'Voices', 'Interval']).size().reset_index(name='Count')
                     # remove rests
-                    har_int_counts_no_rest = har_interval_counts[har_interval_counts['Interval'] != 'Rest']
-                    # har_int_counts_no_rest['Interval'] = har_int_counts_no_rest['Interval'].astype('int64')
+                    har_int_counts_no_rest = har_interval_counts[har_interval_counts['Interval'] != 'Rest'].copy()
+                    # intervals arrive as strings (and blanks from fillna); make numeric so -3 < -2 < 1 < 2 < 10
+                    har_int_counts_no_rest['Interval'] = pd.to_numeric(har_int_counts_no_rest['Interval'], errors='coerce')
+                    har_int_counts_no_rest = har_int_counts_no_rest.dropna(subset=['Interval'])
+                    har_int_counts_no_rest['Interval'] = har_int_counts_no_rest['Interval'].astype('int64')
                     # sorting
                     sorted_har = har_int_counts_no_rest.sort_values(by='Interval', ascending=True)
                     
@@ -277,7 +280,11 @@ else:
                 else:
                     har_interval_counts = har.groupby(['Composer', 'Title', 'Voices', 'Interval']).size().reset_index(name='Count')
                     # remove rests
-                    har_interval_counts_no_rest = har_interval_counts[har_interval_counts['Interval'] != 'Rest']
+                    har_interval_counts_no_rest = har_interval_counts[har_interval_counts['Interval'] != 'Rest'].copy()
+                    # intervals arrive as strings (and blanks from fillna); make numeric so -3 < -2 < 1 < 2 < 10
+                    har_interval_counts_no_rest['Interval'] = pd.to_numeric(har_interval_counts_no_rest['Interval'], errors='coerce')
+                    har_interval_counts_no_rest = har_interval_counts_no_rest.dropna(subset=['Interval'])
+                    har_interval_counts_no_rest['Interval'] = har_interval_counts_no_rest['Interval'].astype('int64')
                     # sorting
                     sorted_har = har_interval_counts_no_rest.sort_values(by='Interval', ascending=True)
 
