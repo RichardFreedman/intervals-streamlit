@@ -136,7 +136,7 @@ else:
         _fc = st.columns(4)   # settings side by side
         directed = _fc[0].selectbox(
             "Select Directed Interval Status",
-            [True, False])
+            [False, True])
         compound = _fc[1].selectbox(
             "Select Compound Interval Status",
             [True, False])
