@@ -49,18 +49,17 @@ def weighted_notes_fragment():
     c1, c2, c3 = st.columns(3)
     order = c1.radio("Pitch Class Order", ['Fifths', 'Diatonic', 'Chromatic'], horizontal=True,
                      key='wn_order')
-    groups = {'Title': 'title', 'Composer': 'composer', 'Final': 'final'}
-    group = c2.radio("One polygon per", list(groups), horizontal=True, key='wn_group',
-                     disabled=corpus_length == 1)
+    group = c2.radio("One polygon per", ['Title', 'Composer', 'Final'], horizontal=True,
+                     key='wn_group', disabled=corpus_length == 1)
     exclude_rests = c3.toggle("Exclude Rests", value=True, key='wn_rests')
     limit = c3.toggle("Limit to pitch classes present in data", value=True, key='wn_limit')
     fig = viz.radar_note_plot(nw, pitch_class_order=order, exclude_rests=exclude_rests,
-                              limit_to_active=limit, color_grouping=groups[group])
+                              limit_to_active=limit, color_grouping=group)
     fig.update_layout(title_x=0.5, title_xanchor='center')   # room for long piece names
     show_plotly(fig, f"{name}_weighted_notes.html", 'wn')
 
     if st.checkbox("Show Table of Weighted Notes", key='wn_table'):
-        table = nw[nw['pitch_class'] != 'Rest'] if exclude_rests else nw
+        table = nw[nw['PitchClass'] != 'Rest'] if exclude_rests else nw
         st.dataframe(table, use_container_width=True, hide_index=True)
         st.download_button("Download Weighted Notes Data as CSV", table.to_csv(index=False),
                            file_name=f"{name}_weighted_notes.csv", mime='text/csv', key='wn_csv')
